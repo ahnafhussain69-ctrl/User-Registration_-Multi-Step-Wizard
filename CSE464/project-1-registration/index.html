@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Registration Form | CSE464 Form Engineering</title>
+  <meta name="description" content="Comprehensive User Registration Form with full validation features, custom Validators class, password strength analyzer, and searchable country dropdown.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <a href="../index.html" class="brand-badge">
+      <div class="brand-icon">464</div>
+      <span>CSE464 Form Suite</span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Hub
+      </a>
+      <a href="index.html" class="nav-btn active">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Project 1: Registration
+      </a>
+      <a href="../project-2-multistep-wizard/index.html" class="nav-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/><polyline points="13 18 19 12 13 6"/></svg>
+        Project 2: Multi-Step Wizard
+      </a>
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    <div class="form-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h1>User Registration Form</h1>
+          <p class="card-subtitle">Project 1 • Complete client-side validation powered by custom OOP Validators</p>
+        </div>
+        <div class="quick-actions">
+          <button type="button" class="btn-secondary" id="autofillBtn" title="Autofill valid demo data">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            Auto-fill Demo
+          </button>
+          <button type="button" class="btn-secondary" id="resetBtn" title="Clear all inputs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <form id="registrationForm" novalidate>
+        
+        <!-- SECTION 1: Personal Information -->
+        <div class="form-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          1. Personal Information
+        </div>
+
+        <div class="form-grid">
+          <!-- Full Name -->
+          <div class="form-group" id="group-fullname">
+            <div class="label-row">
+              <label for="fullname">Full Name <span class="required-badge">*</span></label>
+              <span class="helper-text">First & last name</span>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="fullname" name="fullname" placeholder="e.g. Tanvir Ahmed" autocomplete="name">
+              <span class="status-icon valid-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span class="status-icon error-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+            </div>
+            <div class="error-feedback" id="error-fullname"></div>
+          </div>
+
+          <!-- Email Address -->
+          <div class="form-group" id="group-email">
+            <div class="label-row">
+              <label for="email">Email Address <span class="required-badge">*</span></label>
+              <span class="helper-text">Valid mailbox format</span>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" id="email" name="email" placeholder="tanvir.cse@example.com" autocomplete="email">
+              <span class="status-icon valid-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span class="status-icon error-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+            </div>
+            <div class="error-feedback" id="error-email"></div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group" id="group-phone">
+            <div class="label-row">
+              <label for="phone">Phone Number <span class="required-badge">*</span></label>
+              <span class="helper-text">Include dial code (e.g. +880)</span>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <input type="tel" id="phone" name="phone" placeholder="+8801712345678" autocomplete="tel">
+              <span class="status-icon valid-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span class="status-icon error-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+            </div>
+            <div class="error-feedback" id="error-phone"></div>
+          </div>
+
+          <!-- National ID (NID) -->
+          <div class="form-group" id="group-nid">
+            <div class="label-row">
+              <label for="nid">National ID (NID) <span class="required-badge">*</span></label>
+              <span class="helper-text">10, 13, or 17 numeric digits</span>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="12" y2="12"/><circle cx="15" cy="14" r="2"/></svg>
+              <input type="text" id="nid" name="nid" placeholder="19982691234567890" maxlength="17">
+              <span class="status-icon valid-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span class="status-icon error-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+            </div>
+            <div class="error-feedback" id="error-nid"></div>
+          </div>
+
+          <!-- Date Picker for Birth Date -->
+          <div class="form-group" id="group-dob">
+            <div class="label-row">
+              <label for="dob">Date of Birth <span class="required-badge">*</span></label>
+              <span class="helper-text">Must be 18+ years old</span>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <input type="date" id="dob" name="dob">
+              <span class="status-icon valid-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span class="status-icon error-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+            </div>
+            <div class="error-feedback" id="error-dob"></div>
+          </div>
+
+          <!-- Age (Calculated / Verified) -->
+          <div class="form-group" id="group-age">
+            <div class="label-row">
+              <label for="age">Age (Years) <span class="required-badge">*</span></label>
+              <span class="helper-text">Auto-synced with birth date</span>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <input type="number" id="age" name="age" min="18" max="120" placeholder="24">
+              <span class="status-icon valid-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span class="status-icon error-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+            </div>
+            <div class="error-feedback" id="error-age"></div>
+          </div>
+
+          <!-- Searchable Country Dropdown -->
+          <div class="form-group grid-col-full" id="group-country">
+            <div class="label-row">
+              <label for="countryInput">Country of Residence <span class="required-badge">*</span></label>
+              <span class="helper-text">Search by country name or code</span>
+            </div>
+            <div class="custom-select-container" id="countrySelectContainer">
+              <div class="custom-select-trigger" id="countryTrigger" tabindex="0" role="combobox" aria-expanded="false">
+                <span id="countrySelectedDisplay">
+                  <span style="color: var(--text-muted);">Select your country...</span>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <svg class="input-icon" style="z-index: 5;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+
+              <!-- Hidden input holding actual form value -->
+              <input type="hidden" id="country" name="country" value="">
+
+              <div class="custom-select-dropdown" id="countryDropdown">
+                <div class="dropdown-search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="countrySearch" placeholder="Filter countries..." autocomplete="off">
+                </div>
+                <ul class="dropdown-options-list" id="countryOptionsList" role="listbox">
+                  <!-- Populated dynamically via JS -->
+                </ul>
+              </div>
+            </div>
+            <div class="error-feedback" id="error-country"></div>
+          </div>
+
+          <!-- Gender Radio Buttons -->
+          <div class="form-group grid-col-full" id="group-gender">
+            <div class="label-row">
+              <label>Gender Identity <span class="required-badge">*</span></label>
+              <span class="helper-text">Select one option</span>
+            </div>
+            <div class="radio-cards-group">
+              <label class="radio-card">
+                <input type="radio" name="gender" value="Male">
+                <div class="radio-card-content">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="14" r="5"/><line x1="19" y1="5" x2="13.6" y2="10.4"/><polyline points="15 5 19 5 19 9"/></svg>
+                  <span class="radio-card-title">Male</span>
+                </div>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="gender" value="Female">
+                <div class="radio-card-content">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><line x1="12" y1="14" x2="12" y2="21"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
+                  <span class="radio-card-title">Female</span>
+                </div>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="gender" value="Other">
+                <div class="radio-card-content">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                  <span class="radio-card-title">Non-Binary / Other</span>
+                </div>
+              </label>
+            </div>
+            <div class="error-feedback" id="error-gender"></div>
+          </div>
+
+          <!-- Interests Checkboxes -->
+          <div class="form-group grid-col-full" id="group-interests">
+            <div class="label-row">
+              <label>Specialization & Interests <span class="required-badge">*</span></label>
+              <div class="interests-header-actions">
+                <span class="helper-text">Select at least 2 interests</span>
+                <button type="button" class="action-link" id="selectAllInterests">All</button>
+                <button type="button" class="action-link" id="clearAllInterests">Clear</button>
+              </div>
+            </div>
+            <div class="interests-grid">
+              <label class="interest-chip">
+                <input type="checkbox" name="interests" value="Web Development">
+                <div class="chip-content">
+                  <span class="chip-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span>Web Development</span>
+                </div>
+              </label>
+
+              <label class="interest-chip">
+                <input type="checkbox" name="interests" value="Artificial Intelligence">
+                <div class="chip-content">
+                  <span class="chip-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span>AI & Machine Learning</span>
+                </div>
+              </label>
+
+              <label class="interest-chip">
+                <input type="checkbox" name="interests" value="Mobile Apps">
+                <div class="chip-content">
+                  <span class="chip-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span>Mobile Applications</span>
+                </div>
+              </label>
+
+              <label class="interest-chip">
+                <input type="checkbox" name="interests" value="Cyber Security">
+                <div class="chip-content">
+                  <span class="chip-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span>Cyber Security</span>
+                </div>
+              </label>
+
+              <label class="interest-chip">
+                <input type="checkbox" name="interests" value="Cloud Computing">
+                <div class="chip-content">
+                  <span class="chip-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span>Cloud Architecture</span>
+                </div>
+              </label>
+
+              <label class="interest-chip">
+                <input type="checkbox" name="interests" value="UI/UX Design">
+                <div class="chip-content">
+                  <span class="chip-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span>UI/UX Design</span>
+                </div>
+              </label>
+
+              <label class="interest-chip">
+                <input type="checkbox" name="interests" value="Data Science">
+                <div class="chip-content">
+                  <span class="chip-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span>Data Science & Analytics</span>
+                </div>
+              </label>
+
+              <label class="interest-chip">
+                <input type="checkbox" name="interests" value="DevOps & CI/CD">
+                <div class="chip-content">
+                  <span class="chip-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span>DevOps & CI/CD</span>
+                </div>
+              </label>
+            </div>
+            <div class="error-feedback" id="error-interests"></div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: Security & Password -->
+        <div class="form-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          2. Security & Credentials
+        </div>
+
+        <div class="form-grid">
+          <!-- Password Field -->
+          <div class="form-group" id="group-password">
+            <div class="label-row">
+              <label for="password">Create Password <span class="required-badge">*</span></label>
+              <span class="helper-text">Strong password required</span>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="password" name="password" placeholder="••••••••••••" autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" id="togglePasswordBtn" aria-label="Toggle password visibility">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="error-feedback" id="error-password"></div>
+
+            <!-- Password Strength Meter Box -->
+            <div class="password-strength-container" id="passwordStrengthBox">
+              <div class="strength-header">
+                <span class="strength-label-text">Password Strength</span>
+                <span class="strength-badge" id="strengthBadge">None</span>
+              </div>
+              <div class="strength-meter-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <ul class="criteria-list">
+                <li class="criteria-item" id="crit-length">
+                  <span class="check-icon">✓</span>
+                  <span>At least 8 characters</span>
+                </li>
+                <li class="criteria-item" id="crit-uppercase">
+                  <span class="check-icon">✓</span>
+                  <span>1 uppercase letter (A-Z)</span>
+                </li>
+                <li class="criteria-item" id="crit-lowercase">
+                  <span class="check-icon">✓</span>
+                  <span>1 lowercase letter (a-z)</span>
+                </li>
+                <li class="criteria-item" id="crit-number">
+                  <span class="check-icon">✓</span>
+                  <span>1 numeric digit (0-9)</span>
+                </li>
+                <li class="criteria-item" id="crit-symbol" style="grid-column: 1 / -1;">
+                  <span class="check-icon">✓</span>
+                  <span>1 special symbol (!@#$%^&*...)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Confirm Password Field -->
+          <div class="form-group" id="group-confirmPassword">
+            <div class="label-row">
+              <label for="confirmPassword">Confirm Password <span class="required-badge">*</span></label>
+              <span class="helper-text">Must match exactly</span>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••••••" autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" id="toggleConfirmBtn" aria-label="Toggle confirm password visibility">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="error-feedback" id="error-confirmPassword"></div>
+            <div id="matchSuccessNotice" style="display: none; color: var(--success); font-size: 0.78rem; font-weight: 600; margin-top: 6px; align-items: center; gap: 4px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Passwords match!
+            </div>
+          </div>
+
+          <!-- Terms & Agreement Checkbox -->
+          <div class="form-group grid-col-full" id="group-terms">
+            <label class="terms-wrapper">
+              <input type="checkbox" id="termsAgree" name="termsAgree">
+              <span class="terms-text">
+                I hereby declare that all personal information and credentials provided are authentic and comply with CSE464 academic standards, the <a href="#" id="viewTermsLink">Terms of Service</a>, and the <a href="#" id="viewPrivacyLink">Privacy Policy</a>.
+              </span>
+            </label>
+            <div class="error-feedback" id="error-terms"></div>
+          </div>
+        </div>
+
+        <!-- Form Action Buttons -->
+        <div class="form-actions">
+          <div style="font-size: 0.8rem; color: var(--text-muted);">
+            All fields marked with <span class="required-badge">*</span> are strictly validated.
+          </div>
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span>Complete Registration</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Toast Notification Hub -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Success Registration Modal -->
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-icon-badge">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2 class="modal-title">Registration Successful!</h2>
+      <p class="modal-desc">User account has been verified and registered through the custom Validators engine.</p>
+      
+      <div class="modal-summary-table" id="modalSummaryContent">
+        <!-- Injected dynamically -->
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="copyJsonBtn">Copy JSON Payload</button>
+        <button type="button" class="btn-primary" id="closeModalBtn">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="validators.js"></script>
+  <script src="countries.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
